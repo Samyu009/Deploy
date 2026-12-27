@@ -7,8 +7,8 @@ pipeline {
     }
 
     environment {
-        IMAGE_NAME = 'my-web-app'
-        CONTAINER_NAME = 'my-web-app'
+        IMAGE_NAME = 'webApp'
+        CONTAINER_NAME = 'webApp cont'
         HOST_PORT = '8081'
     }
 
@@ -34,7 +34,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh '''
-                    docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .
+                    docker build -t ${webApp}:${2000} .
                 '''
             }
         }
@@ -42,13 +42,13 @@ pipeline {
         stage('Deploy Application') {
             steps {
                 sh '''
-                    docker rm -f ${CONTAINER_NAME} || true
+                    docker rm -f ${webApp cont} || true
 
                     docker run -d \
-                      --name ${CONTAINER_NAME} \
+                      --name ${webApp cont} \
                       --restart unless-stopped \
-                      -p ${HOST_PORT}:80 \
-                      ${IMAGE_NAME}:${BUILD_NUMBER}
+                      -p ${8081}:80 \
+                      ${WebApp}:${2000}
                 '''
             }
         }
