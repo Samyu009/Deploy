@@ -7,8 +7,8 @@ pipeline {
     }
 
     environment {
-        IMAGE_NAME = 'webApp'
-        CONTAINER_NAME = 'webApp cont'
+        IMAGE_NAME = 'webapp'
+        CONTAINER_NAME = 'webapp'
         HOST_PORT = '8081'
     }
 
@@ -16,7 +16,7 @@ pipeline {
 
         stage('Git Checkout') {
             steps {
-                checkout scm https://github.com/Samyu009/prepareN.git
+                checkout scm
             }
         }
 
@@ -34,7 +34,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh '''
-                    docker build -t ${webApp}:${2000} .
+                    docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .
                 '''
             }
         }
@@ -42,13 +42,13 @@ pipeline {
         stage('Deploy Application') {
             steps {
                 sh '''
-                    docker rm -f ${webApp cont} || true
+                    docker rm -f ${CONTAINER_NAME} || true
 
                     docker run -d \
-                      --name ${webApp cont} \
+                      --name ${CONTAINER_NAME} \
                       --restart unless-stopped \
-                      -p ${8081}:80 \
-                      ${WebApp}:${2000}
+                      -p ${HOST_PORT}:80 \
+                      ${IMAGE_NAME}:${BUILD_NUMBER}
                 '''
             }
         }
